@@ -4,5 +4,5 @@
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 export default function WritingLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <div className="[overflow-wrap:anywhere]">{children}</div>;
 }

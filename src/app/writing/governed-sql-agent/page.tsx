@@ -349,7 +349,7 @@ ROLLBACK;`}</pre>
                                         So I ran an audit. Every rule went into one of three bins: <strong className="text-zinc-950 dark:text-zinc-50">schema facts</strong> (keep), <strong className="text-zinc-950 dark:text-zinc-50">general answering conventions</strong> (move into the persona once), and <strong className="text-zinc-950 dark:text-zinc-50">rules written for a specific test question</strong> (delete). Of 239 rules, 61 were deleted and 17 were consolidated. The catalog shrank from about 48K to 35K tokens.
                                     </p>
 
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <div className="grid min-[380px]:grid-cols-2 gap-4">
                                         <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                             <div className="text-2xl font-bold text-red-600 dark:text-red-400 mb-1">&minus;28</div>
                                             <div className="text-xs text-zinc-600 dark:text-zinc-400">turns on the known-question battery</div>
