@@ -1,106 +1,49 @@
 'use client';
 
+import Image from 'next/image';
 import { useToast } from '@/contexts/ToastContext';
+import { Profiles, email, resume } from './Profiles';
+import { Icon } from './ui/Icon';
 
 export function Contact() {
   const { displayToast } = useToast();
-
-  const copyEmail = () => {
-    const email = 'abhijeetsp21@gmail.com';
-    navigator.clipboard
-      .writeText(email)
-      .then(() => displayToast('Email copied to clipboard!'))
-      .catch(() => displayToast('Failed to copy email'));
-  };
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      displayToast('Email copied to clipboard');
+    } catch {
+      displayToast('Copy unavailable. Select the email address to copy it.');
+    }
+  }
 
   return (
-    <section id="contact" className="py-16 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto glass-surface rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-700 content-card">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-4">Let&apos;s build something that works at scale.</h2>
-            <p className="text-slate-600 dark:text-slate-400">
-              If it touches production, reliability, or security… I&apos;m interested.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent-500/10 flex items-center justify-center text-accent-500 shrink-0">
-                  <i className="fa-solid fa-envelope text-xl"></i>
-                </div>
-                <div>
-                  <h4 className="text-sm text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Email</h4>
-                  <a
-                    href="mailto:abhijeetsp21@gmail.com"
-                    className="text-lg hover:text-accent-500 transition-colors break-all"
-                  >
-                    abhijeetsp21@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent-500/10 flex items-center justify-center text-accent-500 shrink-0">
-                  <i className="fa-solid fa-location-dot text-xl"></i>
-                </div>
-                <div>
-                  <h4 className="text-sm text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">Location</h4>
-                  <p className="text-lg">United States</p>
-                </div>
-              </div>
-
-              <div className="flex gap-4 mt-8">
-                <a
-                  href="https://linkedin.com/in/abhijeet-pachpute/"
-                  target="_blank"
-                  className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white hover:bg-[#0077b5] hover:text-white transition-all hover:-translate-y-1"
-                  aria-label="LinkedIn"
-                >
-                  <i className="fa-brands fa-linkedin-in text-xl"></i>
-                </a>
-                <a
-                  href="https://github.com/AbhijeetP21"
-                  target="_blank"
-                  className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-700 hover:text-white transition-all hover:-translate-y-1"
-                  aria-label="GitHub"
-                >
-                  <i className="fa-brands fa-github text-xl"></i>
-                </a>
-                <a
-                  href="https://scholar.google.com/citations?user=1aG6rS8AAAAJ&hl=en"
-                  target="_blank"
-                  className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white hover:bg-[#4285F4] hover:text-white transition-all hover:-translate-y-1"
-                  aria-label="Google Scholar"
-                >
-                  <i className="fa-solid fa-graduation-cap text-xl"></i>
-                </a>
-              </div>
-            </div>
-
-            {/* Action */}
-            <div className="bg-white/60 dark:bg-slate-900/50 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
-              <i className="fa-regular fa-paper-plane text-4xl text-accent-500 mb-4"></i>
-              <h3 className="text-xl font-bold mb-2">Send me a message</h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">I usually respond within 24 hours.</p>
-              <a
-                href="mailto:abhijeetsp21@gmail.com"
-                className="inline-block w-full py-3 bg-accent-500 hover:bg-accent-400 text-white font-bold rounded-xl transition-colors"
-              >
-                Launch Email App
-              </a>
-              <button
-                onClick={copyEmail}
-                className="mt-4 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline decoration-dotted"
-              >
-                Or copy email to clipboard
-              </button>
-            </div>
-          </div>
+    <footer id="contact">
+      <div className="frame">
+        <h2>
+          Let’s talk<span>.</span>
+        </h2>
+        <p>
+          I’m open to AI, machine learning, and full-stack engineering roles. I usually reply within 24
+          hours.
+        </p>
+        <div className="address">
+          <a href={'mailto:' + email}>{email}</a>
+          <button aria-label="Copy email" title="Copy email" onClick={copyEmail}>
+            <Icon name="copy" size={18} />
+          </button>
         </div>
+        <nav aria-label="Footer">
+          <Profiles />
+          <a href={resume} target="_blank" rel="noopener">
+            Résumé <Icon name="download" size={15} />
+          </a>
+          <a href="#main-content">
+            Back to top <Icon name="arrow-right" className="-rotate-90" size={16} />
+          </a>
+        </nav>
+        <small>© {new Date().getFullYear()} Abhijeet Sandip Pachpute · United States</small>
       </div>
-    </section>
+      <Image src="/lake.webp" alt="" width={2172} height={724} unoptimized className="landscape" />
+    </footer>
   );
 }

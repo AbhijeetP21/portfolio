@@ -1,0 +1,459 @@
+:root {
+  --paper: #fff2de;
+  --ink: #0c2449;
+  --blue: #194ead;
+  --sun: #f95622;
+  --line: rgb(13 36 73 / 24%);
+}
+.dark {
+  --paper: #09172c;
+  --ink: #f7f4eb;
+  --blue: #99c3ff;
+  --line: rgb(255 255 255 / 32%);
+}
+.frame,
+.portfolio .container {
+  width: min(84%, 1160px);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.mast,
+.summit,
+#contact {
+  color: var(--ink);
+}
+.mast {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.mast.pinned {
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px var(--line);
+}
+.mast .frame,
+.mast nav,
+.mast nav a,
+.mast button,
+.actions,
+.action,
+.profiles,
+.profiles a,
+.address,
+#contact nav,
+#contact nav a {
+  display: flex;
+  align-items: center;
+}
+.mast .frame {
+  height: 86px;
+  gap: 25px;
+  transition: height 0.2s;
+}
+.pinned .frame {
+  height: 68px;
+}
+.signature {
+  font-size: 36px;
+  letter-spacing: -0.078em;
+  font-weight: 800;
+  line-height: 1;
+  padding-bottom: 8px;
+  margin-right: auto;
+}
+.signature span,
+.summit h1 span,
+#contact h2 span {
+  color: var(--sun);
+}
+.mast nav {
+  gap: clamp(20px, 2.45vw, 40px);
+  font-size: 15px;
+  font-weight: 650;
+}
+.mast nav a {
+  min-height: 44px;
+  gap: 7px;
+}
+.mast nav a:last-child {
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  padding: 0 19px;
+  min-height: 42px;
+}
+.mast button,
+.address button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border: 0;
+  color: inherit;
+}
+.mast button svg {
+  width: 20px;
+  height: 20px;
+}
+.mast .menu-trigger {
+  display: none;
+}
+.mast dialog {
+  margin: 0 0 0 auto;
+  width: min(340px, 92%);
+  height: 100dvh;
+  max-height: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+.mast dialog::backdrop {
+  background: #06143288;
+}
+.mast dialog nav {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 26px;
+  font-size: 20px;
+}
+.mast dialog button {
+  align-self: flex-end;
+}
+.mast dialog a:last-child {
+  justify-content: center;
+  margin-top: 12px;
+}
+body:has(.mast dialog[open]) {
+  overflow: hidden;
+}
+.summit,
+#contact {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+.landscape {
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 26%);
+}
+.summit .landscape {
+  top: auto !important;
+  height: auto !important;
+}
+.dark .landscape {
+  filter: invert(1) hue-rotate(180deg) saturate(1.45);
+  mix-blend-mode: screen;
+}
+.summit .frame {
+  padding-block: clamp(128px, 10.2vw, 175px) max(165px, 14vw);
+}
+.role {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 650;
+  font-size: 16px;
+}
+.role:before {
+  flex: none;
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--sun);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #fe64211b;
+  margin-left: 4px;
+}
+.summit h1,
+#contact h2,
+.portfolio h2 {
+  font-weight: 750;
+  letter-spacing: -0.052em;
+}
+.summit h1 {
+  font-size: clamp(76px, 7.55vw, 122px);
+  line-height: 0.98;
+  margin: 22px 0 25px -0.055em;
+}
+.intro {
+  font-size: clamp(17px, 1.34vw, 21px);
+  line-height: 1.55;
+  max-width: min(39vw, 480px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 13px;
+  margin: 31px 0 20px;
+  flex-wrap: wrap;
+}
+.action {
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0 23px;
+  min-height: 50px;
+  background: var(--paper);
+}
+.primary {
+  background: #164da9;
+  color: white;
+  border-color: transparent;
+}
+.profiles {
+  flex-wrap: wrap;
+}
+.profiles a {
+  min-height: 44px;
+  gap: 8px;
+}
+.summit .profiles {
+  margin-left: -11px;
+  gap: 3px;
+}
+.summit .profiles a {
+  width: 44px;
+  justify-content: center;
+}
+.portfolio section:not(.summit),
+#contact {
+  scroll-margin-top: 65px;
+}
+.portfolio section:not(.summit) {
+  padding-block: clamp(54px, 6vw, 95px);
+}
+.portfolio h2 {
+  font-size: clamp(38px, 4vw, 62px);
+  line-height: 1.08;
+}
+.portfolio h3 {
+  letter-spacing: -0.03em;
+}
+.portfolio h3.font-mono {
+  letter-spacing: 0.09em;
+}
+#work .mb-12:first-child {
+  margin-bottom: 36px;
+}
+.showcase {
+  border-top: 1px solid var(--line);
+  padding: clamp(32px, 4vw, 62px) 0;
+}
+.showcase figure {
+  box-shadow: 0 16px 34px -26px #0b305d77;
+}
+.showcase figure ol {
+  padding: clamp(22px, 3vw, 46px);
+}
+.showcase figure ol p:first-of-type {
+  font-size: 18px;
+}
+.showcase figure ol li:not(:last-child) {
+  padding-bottom: 36px;
+}
+.showcase summary {
+  padding-block: 10px;
+}
+#building,
+#research {
+  background: color-mix(in srgb, var(--blue) 4%, transparent);
+}
+#building article {
+  background: var(--paper);
+  border: 0;
+}
+
+#building .max-w-2xl {
+  max-width: none;
+}
+#experience h3,
+#education h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+#experience li {
+  font-size: 1rem;
+}
+@media (max-width: 767px) {
+  #experience h3 {
+    margin-top: 8px;
+  }
+  #building article,
+  #education .grid > div {
+    padding: 22px;
+  }
+}
+@media (min-width: 1024px) {
+  #building .container {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 44px;
+  }
+}
+@media (min-width: 2000px) {
+  .summit .frame {
+    padding-bottom: 20vw;
+  }
+}
+
+#contact {
+  padding-top: clamp(58px, 7vw, 120px);
+}
+#contact h2 {
+  font-size: clamp(58px, 7.4vw, 118px);
+  line-height: 1.12;
+}
+#contact p {
+  max-width: 510px;
+  font-size: 18px;
+  margin: 20px 0;
+}
+.address {
+  gap: 8px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: clamp(17px, 2.2vw, 34px);
+  letter-spacing: -0.035em;
+}
+#contact nav {
+  border-top: 1px solid var(--line);
+  margin: 48px 0 12px;
+  padding-top: 16px;
+  gap: 0 26px;
+  flex-wrap: wrap;
+  font-weight: 650;
+  font-size: 15px;
+}
+#contact .profiles {
+  gap: 0 26px;
+}
+#contact nav > a {
+  gap: 8px;
+  min-height: 44px;
+}
+#contact nav > a:last-child {
+  margin-left: auto;
+}
+#contact .landscape {
+  width: 100%;
+  margin-top: -6vw;
+  position: relative;
+}
+@media (hover: hover) {
+  .mast a:hover,
+  .mast button:hover,
+  .profiles a:hover,
+  #contact nav a:hover {
+    color: var(--blue);
+  }
+  .action:hover {
+    border-color: var(--blue);
+  }
+  .primary:hover {
+    background: #0c377f;
+  }
+  .address a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+@media (min-width: 1024px) {
+  .showcase:nth-child(even) figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 1100px) {
+  .frame,
+  .portfolio .container {
+    width: 89%;
+  }
+  .intro {
+    max-width: 46vw;
+  }
+}
+@media (max-width: 849px) {
+  .mast .frame {
+    height: 70px;
+    gap: 4px;
+  }
+  .mast .frame nav {
+    display: none;
+  }
+  .mast .menu-trigger {
+    display: flex;
+  }
+  .intro {
+    max-width: 440px;
+  }
+  .summit .frame {
+    padding-block: 113px 25vw;
+  }
+}
+@media (max-width: 640px) {
+  .frame,
+  .portfolio .container {
+    width: calc(100% - 44px);
+  }
+  .summit .frame {
+    padding-block: 106px 64vw;
+  }
+  .summit .landscape {
+    max-width: none;
+    width: 182% !important;
+    left: auto !important;
+    right: -17% !important;
+  }
+  .summit h1 {
+    font-size: min(15.7vw, 80px);
+    margin: 18px 0 20px;
+  }
+  .role,
+  .action {
+    font-size: 14px;
+  }
+  .actions {
+    gap: 10px;
+    margin: 24px 0 12px;
+  }
+  .action {
+    padding: 0 16px;
+    gap: 9px;
+    min-height: 46px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .showcases {
+    margin-bottom: 24px;
+  }
+  #contact nav,
+  #contact .profiles {
+    gap: 0 16px;
+    font-size: 14px;
+  }
+  #contact .landscape {
+    width: 165%;
+    max-width: none;
+    margin: 0 0 0 -42%;
+  }
+  #contact p {
+    font-size: 16px;
+  }
+  .address {
+    gap: 8px;
+  }
+  .address button {
+    flex: none;
+    justify-content: center;
+  }
+}

@@ -12,7 +12,7 @@ export const experiences: ExperienceItem[] = [
   {
     date: 'Jul 2026 – Present',
     location: 'Salt Lake City, UT',
-    title: 'AI Engineer',
+    title: 'Software Engineer (AI)',
     company: 'Paxel AI',
     description: 'Pharma sales intelligence startup. Building a governed LLM agent and intelligence warehouse that lets pharma sales reps query multi-million-row business data across 10+ domains in plain English, safely.',
     bullets: [

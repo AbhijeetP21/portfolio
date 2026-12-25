@@ -1,14 +1,14 @@
 'use client';
 
+import './portfolio.css';
 import { Navbar } from '@/components/Navbar';
-import { BackgroundEffects } from '@/components/BackgroundEffects';
 import { Hero } from '@/components/Hero';
-import { About } from '@/components/About';
-import { Education } from '@/components/Education';
+import { Work } from '@/components/Work';
+import { NowBuilding } from '@/components/NowBuilding';
+import { Research } from '@/components/Research';
 import { Experience } from '@/components/Experience';
-import { Projects } from '@/components/Projects';
-import { Patents } from '@/components/Patents';
-import { Skills } from '@/components/Skills';
+import { SkillsMatrix } from '@/components/SkillsMatrix';
+import { Education } from '@/components/Education';
 import { Principles } from '@/components/Principles';
 import { Contact } from '@/components/Contact';
 import { Toast } from '@/components/Toast';
@@ -24,26 +24,19 @@ export default function Home() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <BackgroundEffects />
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="portfolio">
         <Hero />
-        <About />
-        <Education />
+        <Work />
+        <NowBuilding />
         <Experience />
-        <Projects />
-        <Patents />
-        <Skills />
+        <Research />
+        <SkillsMatrix />
+        <Education />
         <Principles />
-        <Contact />
       </main>
       <Toast />
-      <footer className="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500 text-sm">
-        <p>
-          &copy; {new Date().getFullYear()} Abhijeet Pachpute. Crafted with <i className="fa-solid fa-code text-primary-500"></i> and{' '}
-          <i className="fa-solid fa-coffee text-yellow-600"></i>.
-        </p>
-      </footer>
+      <Contact />
     </ToastProvider>
   );
 }
