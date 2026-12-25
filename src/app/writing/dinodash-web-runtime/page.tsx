@@ -38,7 +38,7 @@ export default function DinodashArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 Systems Engineering
                             </p>
 
@@ -50,7 +50,7 @@ export default function DinodashArticle() {
                                 A deep dive into building a multi-runtime system: native C++ game engine with WebAssembly adaptation, browser deployment, and runtime portability design.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Jan 2026 · 6 min read
                             </p>
 
@@ -76,7 +76,7 @@ export default function DinodashArticle() {
 
                             {/* Section: The Repos */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Project Structure
                                 </h2>
                                 <div className="space-y-6">
@@ -130,7 +130,7 @@ export default function DinodashArticle() {
                                             { title: 'Separated render pipeline', desc: 'Logic decoupled from visuals' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
@@ -182,7 +182,7 @@ export default function DinodashArticle() {
                                         Instead of rewriting the game in JavaScript, I used <strong className="text-zinc-950 dark:text-zinc-50">compilation + adaptation</strong>, not reimplementation.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="mb-4">
                                             <span className="text-zinc-500">// Native execution path</span>
                                         </div>
@@ -208,7 +208,7 @@ export default function DinodashArticle() {
 
                             {/* Section: Design Principles */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Design Principles
                                 </h2>
                                 <div className="space-y-6">
@@ -275,7 +275,7 @@ export default function DinodashArticle() {
                                     href="https://abhijeetp21.github.io/Dinodash-play/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     Play in Browser
                                     <Icon name="arrow-up-right" size={12} />
@@ -284,7 +284,7 @@ export default function DinodashArticle() {
                                     href="https://github.com/AbhijeetP21/Dinodash"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     <Icon name="github" size={14} />
                                     View Source Code
@@ -299,7 +299,7 @@ export default function DinodashArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

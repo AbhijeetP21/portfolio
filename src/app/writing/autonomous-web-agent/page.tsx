@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -47,7 +47,7 @@ export default function AutonomousWebAgentArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 AI Engineering
                             </p>
 
@@ -59,7 +59,7 @@ export default function AutonomousWebAgentArticle() {
                                 Building a form-filling agent that actually works: perception pipelines, structured error recovery, and the engineering that surrounds the LLM.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Jun 2026 · 9 min read
                             </p>
 
@@ -125,7 +125,7 @@ export default function AutonomousWebAgentArticle() {
                                             height={400}
                                             className="w-full h-auto"
                                         />
-                                        <figcaption className="font-mono text-xs text-zinc-500 dark:text-zinc-500 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
+                                        <figcaption className="font-mono text-sm text-zinc-500 dark:text-zinc-400 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
                                             The local sandbox site. The agent sees only the interactive elements: the textbox and the Add button. Not the surrounding structure.
                                         </figcaption>
                                     </figure>
@@ -134,7 +134,7 @@ export default function AutonomousWebAgentArticle() {
                                         The model sees the page as a short indexed list:
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div>[<span className="text-emerald-400">1</span>] <span className="text-blue-300">button</span> <span className="text-amber-400">&quot;Add&quot;</span></div>
                                         <div>[<span className="text-emerald-400">2</span>] <span className="text-blue-300">textbox</span> <span className="text-amber-400">&quot;New todo&quot;</span> <span className="text-zinc-500">(placeholder: What needs doing?)</span></div>
                                         <div>[<span className="text-emerald-400">3</span>] <span className="text-blue-300">link</span> <span className="text-amber-400">&quot;Checkout&quot;</span></div>
@@ -148,7 +148,7 @@ export default function AutonomousWebAgentArticle() {
                                     </p>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Parser injection surface
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -160,7 +160,7 @@ export default function AutonomousWebAgentArticle() {
 
                             {/* Section: Reliability Is a Layer */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Reliability Is a Layer
                                 </h2>
                                 <div className="space-y-6">
@@ -237,13 +237,13 @@ export default function AutonomousWebAgentArticle() {
                                             height={900}
                                             className="w-full h-auto"
                                         />
-                                        <figcaption className="font-mono text-xs text-zinc-500 dark:text-zinc-500 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
+                                        <figcaption className="font-mono text-sm text-zinc-500 dark:text-zinc-400 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
                                             Run #1: &quot;Add &apos;buy milk&apos; to my todo list and mark it done.&quot; Four steps, one recovery. Step 2 shows the disabled element check firing and the model&apos;s reasoning about it. Step 3 concludes correctly.
                                         </figcaption>
                                     </figure>
 
                                     <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
-                                        Four steps, one recovery. The recovery still fires at step 2 because the model sees the now-correctly-labelled button (&quot;&apos;buy milk&apos; is completed&quot;), tries to click it to confirm, and gets <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-red-500">error · disabled</code> back immediately instead of spinning for 26 seconds. Step 3 reads that outcome and finishes correctly.
+                                        Four steps, one recovery. The recovery still fires at step 2 because the model sees the now-correctly-labelled button (&quot;&apos;buy milk&apos; is completed&quot;), tries to click it to confirm, and gets <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-red-700 dark:text-red-400">error · disabled</code> back immediately instead of spinning for 26 seconds. Step 3 reads that outcome and finishes correctly.
                                     </p>
                                     <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                                         The reliability machinery did its job the entire time. Without the step budget and loop detection, the original run doesn&apos;t end in an ugly but correct success; it spins until something external kills it. And without the per-step trace, I just see &quot;success&quot; and ship a perception bug that would surface later as random flakiness on real sites. The thing that broke was revealing. The only reason I caught it was that I had built the boring logging first.
@@ -270,7 +270,7 @@ export default function AutonomousWebAgentArticle() {
                                             height={700}
                                             className="w-full h-auto"
                                         />
-                                        <figcaption className="font-mono text-xs text-zinc-500 dark:text-zinc-500 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
+                                        <figcaption className="font-mono text-sm text-zinc-500 dark:text-zinc-400 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
                                             The run list dashboard: status, step count, and recovery count for every run. The STUCK and FAILED rows are where the debugging starts.
                                         </figcaption>
                                     </figure>
@@ -294,7 +294,7 @@ export default function AutonomousWebAgentArticle() {
                                             height={700}
                                             className="w-full h-auto"
                                         />
-                                        <figcaption className="font-mono text-xs text-zinc-500 dark:text-zinc-500 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
+                                        <figcaption className="font-mono text-sm text-zinc-500 dark:text-zinc-400 px-4 py-3 border-t border-zinc-200 dark:border-zinc-800">
                                             Benchmark results: MiniMax M3, 3 runs per task, including two public generalization sites. The saucedemo_add_to_cart row at 33% is the honest number.
                                         </figcaption>
                                     </figure>
@@ -318,7 +318,7 @@ export default function AutonomousWebAgentArticle() {
                                         { title: 'Richer Confirmation Gate', desc: 'The gate exists and works but it is coarse: it applies to whole action types. Field-level confirmation for high-value inputs would make the human-in-the-loop model more practical for the form-filling use case.' },
                                     ].map((item) => (
                                         <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     ))}
@@ -334,7 +334,7 @@ export default function AutonomousWebAgentArticle() {
                                 href="https://github.com/AbhijeetP21/autonomous-web-agent-v2.1"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                             >
                                 <Icon name="github" size={14} />
                                 View Source Code
@@ -348,7 +348,7 @@ export default function AutonomousWebAgentArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

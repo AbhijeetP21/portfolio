@@ -6,7 +6,7 @@ import { Tag } from '@/components/ui/Tag';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -45,7 +45,7 @@ export default function GovernedSqlAgentArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 AI Engineering
                             </p>
 
@@ -57,7 +57,7 @@ export default function GovernedSqlAgentArticle() {
                                 Why RAG breaks down on millions of rows, and how governed Postgres views, a parse-gated SQL guard, and a cited knowledge catalog let a model answer in plain English without ever holding the keys.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Sep 2026 · 12 min read
                             </p>
 
@@ -83,7 +83,7 @@ export default function GovernedSqlAgentArticle() {
                                 </p>
 
                                 <div className="mt-6 p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                    <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                    <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                         A living write-up
                                     </p>
                                     <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -175,7 +175,7 @@ export default function GovernedSqlAgentArticle() {
 
                             {/* Section: Security Lives in the Database */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Security Lives in the Database
                                 </h2>
                                 <div className="space-y-6">
@@ -186,7 +186,7 @@ export default function GovernedSqlAgentArticle() {
                                         Every governed view reads those settings. Scope is decided in exactly one view, and every other view joins it. A simplified version:
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm overflow-x-auto text-zinc-300">
                                         <pre className="whitespace-pre">{`-- one place decides who "I" can see
 CREATE VIEW v_visible_users
   WITH (security_barrier = true, security_invoker = false) AS
@@ -271,7 +271,7 @@ JOIN   v_visible_users v ON v.user_id = o.rep_id;`}</pre>
                                         ))}
                                     </div>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <pre className="whitespace-pre">{`BEGIN READ ONLY;
 SELECT set_config('app.tenant_id', $1, true);   -- x each setting
 SET LOCAL statement_timeout = '15s';
@@ -282,7 +282,7 @@ ROLLBACK;`}</pre>
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 mb-6">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Why step 5 exists
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -338,7 +338,7 @@ ROLLBACK;`}</pre>
 
                             {/* Section: The Rule Spiral */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     The Rule Spiral, and Deleting My Way Out
                                 </h2>
                                 <div className="space-y-6">
@@ -352,11 +352,11 @@ ROLLBACK;`}</pre>
                                     <div className="grid min-[380px]:grid-cols-2 gap-4">
                                         <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                             <div className="text-2xl font-bold text-red-600 dark:text-red-400 mb-1">&minus;28</div>
-                                            <div className="text-xs text-zinc-600 dark:text-zinc-400">turns on the known-question battery</div>
+                                            <div className="text-sm text-zinc-600 dark:text-zinc-400">turns on the known-question battery</div>
                                         </div>
                                         <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                             <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">0</div>
-                                            <div className="text-xs text-zinc-600 dark:text-zinc-400">change on the unseen-question set</div>
+                                            <div className="text-sm text-zinc-600 dark:text-zinc-400">change on the unseen-question set</div>
                                         </div>
                                     </div>
 
@@ -387,7 +387,7 @@ ROLLBACK;`}</pre>
                                             { title: 'Cold', desc: 'Questions with no golden behind them, many kept verbatim from what real users typed, typos included. Deliberately ungated, so nobody can tune toward it.' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
@@ -487,7 +487,7 @@ ROLLBACK;`}</pre>
                                         { title: 'Actions as Proposals', desc: 'Notes and tasks, done as a proposal the user confirms, executed by the application\'s own API under the user\'s identity. The agent still never gets a write grant.' },
                                     ].map((item) => (
                                         <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     ))}
@@ -507,7 +507,7 @@ ROLLBACK;`}</pre>
                                         { date: 'September 2026', title: 'First version', desc: 'The architecture as it stands: governed views, the SQL guard, the whole-catalog prompt, the rules audit, and the eval harness, with results from the latest graded battery.' },
                                     ].map((entry) => (
                                         <div key={entry.date + entry.title} className="border-l-2 border-emerald-500 pl-6 space-y-1">
-                                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500">{entry.date}</p>
+                                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400">{entry.date}</p>
                                             <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">{entry.title}</h3>
                                             <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm">{entry.desc}</p>
                                         </div>
@@ -531,7 +531,7 @@ ROLLBACK;`}</pre>
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

@@ -129,7 +129,7 @@ export default function RootLayout({
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </head>
       <body className="bg-[#fffdf8] text-zinc-900 dark:bg-[#0a1426] dark:text-zinc-300 selection:bg-emerald-500/25 antialiased overflow-x-hidden">
-        <ThemeProvider attribute="class" defaultTheme="light">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
         <Analytics />

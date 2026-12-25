@@ -81,7 +81,7 @@ export default function WritingPage() {
                         </span>
                       )}
                     </span>
-                    <span className="block text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                    <span className="block text-base text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
                       {post.description}
                     </span>
                     <span className="flex flex-wrap gap-2 mt-3">
@@ -111,7 +111,7 @@ export default function WritingPage() {
               return (
                 <article
                   key={post.slug}
-                  className="block border-t border-zinc-200 dark:border-zinc-800 last:border-b opacity-60"
+                  className="block border-t border-zinc-200 dark:border-zinc-800 last:border-b"
                 >
                   {row}
                 </article>

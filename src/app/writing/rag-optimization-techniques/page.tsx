@@ -6,7 +6,7 @@ import { Tag } from '@/components/ui/Tag';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -45,7 +45,7 @@ export default function RagOptimizationArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 AI / RAG Engineering
                             </p>
 
@@ -57,7 +57,7 @@ export default function RagOptimizationArticle() {
                                 How a data analytics dashboard evolved into a natural language query system for complex datasets.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Aug 2025 · 10 min read
                             </p>
 
@@ -97,7 +97,7 @@ export default function RagOptimizationArticle() {
 
                             {/* Section: Architecture */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Architecture Decisions
                                 </h2>
                                 <div className="space-y-6">
@@ -132,7 +132,7 @@ export default function RagOptimizationArticle() {
                                         Rather than fine-tuning a model or building a complex vector database, I built a <strong className="text-zinc-950 dark:text-zinc-50">lightweight query engine</strong> that sits between user questions and the raw data. The key insight: most analytics questions follow predictable patterns.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="text-zinc-500 mb-2">{'//'} DataQueryEngine core methods</div>
                                         <div className="space-y-3">
                                             <div>
@@ -176,14 +176,14 @@ export default function RagOptimizationArticle() {
                                             { title: 'Pre-computed SWOT', desc: 'Strengths, weaknesses, opportunities, and threats already analyzed' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Key Insight
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -195,7 +195,7 @@ export default function RagOptimizationArticle() {
 
                             {/* Section: Statistical Rigor */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Statistical Rigor Without Overengineering
                                 </h2>
                                 <div className="space-y-6">
@@ -215,7 +215,7 @@ export default function RagOptimizationArticle() {
                                                     <span className="text-emerald-500 font-bold text-sm">{item.num}</span>
                                                 </div>
                                                 <div>
-                                                    <h4 className="font-semibold text-zinc-950 dark:text-zinc-50">{item.title}</h4>
+                                                    <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">{item.title}</h3>
                                                     <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
                                                 </div>
                                             </div>
@@ -223,7 +223,7 @@ export default function RagOptimizationArticle() {
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber-600 dark:text-amber-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber-800 dark:text-amber-400 mb-2">
                                             Why confidence adjustment matters
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -250,7 +250,7 @@ export default function RagOptimizationArticle() {
                                         { title: 'Drupal Integration', desc: 'Migration path to Drupal for proper user management and data persistence. The current decoupled frontend architecture makes this relatively clean, but the statistical analysis functions need to move server-side.' },
                                     ].map((item) => (
                                         <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     ))}
@@ -276,7 +276,7 @@ export default function RagOptimizationArticle() {
                                         ].map((item) => (
                                             <div key={item.label} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                                 <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">{item.value}</div>
-                                                <div className="text-xs text-zinc-600 dark:text-zinc-400">{item.label}</div>
+                                                <div className="text-sm text-zinc-600 dark:text-zinc-400">{item.label}</div>
                                             </div>
                                         ))}
                                     </div>
@@ -334,7 +334,7 @@ export default function RagOptimizationArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

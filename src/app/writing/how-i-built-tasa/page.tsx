@@ -38,7 +38,7 @@ export default function TasaArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 Biometric Security
                             </p>
 
@@ -50,7 +50,7 @@ export default function TasaArticle() {
                                 Implementing hierarchical access control and real-time face recognition with CNN + HOG for a privacy-aware virtual assistant. A legacy project retrospective.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Jan 2024 · 10 min read
                             </p>
 
@@ -84,7 +84,7 @@ export default function TasaArticle() {
                             {/* Section: Legacy Project Note */}
                             <section>
                                 <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5">
-                                    <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber-600 dark:text-amber-400 mb-2">
+                                    <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber-800 dark:text-amber-400 mb-2">
                                         Legacy Project Note
                                     </p>
                                     <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -95,7 +95,7 @@ export default function TasaArticle() {
 
                             {/* Section: Authentication Pipeline */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     The Authentication Pipeline
                                 </h2>
                                 <div className="space-y-6">
@@ -132,14 +132,14 @@ export default function TasaArticle() {
                                             { title: 'Low Training Requirements', desc: 'Requires far fewer training samples per user. Realistic when each user only provides 50–100 registration images.' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
                                     </div>
 
                                     {/* Pipeline Diagram */}
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="mb-4">
                                             <span className="text-zinc-500">// HOG Feature Extraction Pipeline</span>
                                         </div>
@@ -177,7 +177,7 @@ export default function TasaArticle() {
                                     </p>
 
                                     <div className="p-5 rounded-xl border border-red-500/30 bg-red-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-red-600 dark:text-red-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-red-700 dark:text-red-400 mb-2">
                                             Anti-Spoofing
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -189,7 +189,7 @@ export default function TasaArticle() {
 
                             {/* Section: Multi-Level Access Control */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Multi-Level Access Control
                                 </h2>
                                 <div className="space-y-6">
@@ -213,7 +213,7 @@ export default function TasaArticle() {
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Key Design
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -285,7 +285,7 @@ export default function TasaArticle() {
                                                 </div>
                                             ))}
                                         </div>
-                                        <p className="text-sm text-amber-600 dark:text-amber-400 font-semibold mt-4">
+                                        <p className="text-sm text-amber-800 dark:text-amber-400 font-semibold mt-4">
                                             False rejections reduced from ~10% to ~3%
                                         </p>
                                     </div>
@@ -307,7 +307,7 @@ export default function TasaArticle() {
                                         ].map((item) => (
                                             <div key={item.label} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                                 <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-1">{item.value}</div>
-                                                <div className="text-xs text-zinc-600 dark:text-zinc-400">{item.label}</div>
+                                                <div className="text-sm text-zinc-600 dark:text-zinc-400">{item.label}</div>
                                             </div>
                                         ))}
                                     </div>
@@ -347,7 +347,7 @@ export default function TasaArticle() {
                                         </ul>
                                     </div>
                                     <div className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                        <h3 className="font-semibold text-amber-600 dark:text-amber-400 text-base mb-4">
+                                        <h3 className="font-semibold text-amber-800 dark:text-amber-400 text-base mb-4">
                                             Key Takeaways
                                         </h3>
                                         <ul className="space-y-3">
@@ -395,7 +395,7 @@ export default function TasaArticle() {
                                     href="https://ieeexplore.ieee.org/document/10392101"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     IEEE ICCUBEA 2023
                                     <Icon name="arrow-up-right" size={12} />
@@ -404,7 +404,7 @@ export default function TasaArticle() {
                                     href="https://iprsearch.ipindia.gov.in/publicsearch"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     Indian Patent Filed
                                     <Icon name="arrow-up-right" size={12} />
@@ -418,7 +418,7 @@ export default function TasaArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

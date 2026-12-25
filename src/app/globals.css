@@ -333,3 +333,98 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+.theme-choice {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+  color: inherit;
+}
+.theme-choice svg {
+  position: absolute;
+  pointer-events: none;
+}
+.theme-choice svg:first-child {
+  left: 8px;
+}
+.theme-choice svg:last-child {
+  right: 6px;
+}
+.theme-choice select {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 1.625rem 0 2rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+  color: inherit;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.theme-choice option {
+  color: CanvasText;
+  background: Canvas;
+}
+.theme-choice:hover {
+  background: rgb(100 116 139 / 10%);
+  border-radius: 12px;
+}
+.writing-pages {
+  overflow-wrap: anywhere;
+}
+.writing-pages > header nav {
+  container-type: inline-size;
+}
+@container (width < 16rem) {
+  .theme-choice select {
+    width: 50px;
+    padding: 0;
+    opacity: 0;
+  }
+  .theme-choice:focus-within {
+    outline: 2px solid var(--interaction-border);
+    border-radius: 8px;
+  }
+}
+@media (forced-colors: active) {
+  .theme-choice svg {
+    display: none;
+  }
+  .theme-choice select {
+    appearance: auto;
+    opacity: 1;
+    width: auto;
+    padding: 0;
+  }
+}
+:where(main, footer) :is(a, button, summary, [tabindex]) {
+  scroll-margin-block: 6rem 1rem;
+}
+article .bg-zinc-950 .text-zinc-500 {
+  color: #a6b4ca;
+}
+article :is(p, li) {
+  line-height: 1.65;
+}
+
+@container (width < 16rem) {
+  .writing-pages > header nav > div {
+    gap: 8px;
+  }
+  .writing-pages > header nav > div a {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 40rem) {
+  .writing-pages .container {
+    padding-inline: min(6vw, 1.5rem);
+  }
+  .writing-pages > header {
+    padding-block: 12px;
+  }
+  .writing-pages main {
+    padding-top: clamp(110px, 7rem, 148px);
+  }
+}
