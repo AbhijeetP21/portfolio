@@ -1,42 +1,51 @@
 'use client';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
 import { Icon } from './ui/Icon';
 
-interface ThemeToggleProps {
-  mobile?: boolean;
-}
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
-export function ThemeToggle({ mobile = false }: ThemeToggleProps) {
-  const { theme, toggleTheme, mounted } = useTheme();
-
-  const base =
-    'interactive-button rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-400 dark:hover:border-zinc-600';
-
-  if (!mounted) {
-    return (
-      <button
-        className={`w-9 h-9 grid place-items-center ${base} ${mobile ? 'md:hidden' : ''}`}
-        aria-label="Toggle theme"
-      >
-        <Icon name="moon" size={15} />
-      </button>
-    );
-  }
+  // The server cannot read a returning visitor's saved preference.
+  const choice = (mounted && theme) || 'system';
 
   return (
-    <button
-      onClick={toggleTheme}
-      className={
-        mobile
-          ? `px-5 py-3 flex items-center gap-3 ${base}`
-          : `w-9 h-9 grid place-items-center ${base}`
-      }
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    >
-      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
-      {mobile && <span className="text-base">Toggle theme</span>}
-    </button>
+    <label className="theme-choice">
+      {choice === 'system' ? (
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="20" height="14" rx="2" />
+          <path d="M12 18v3m-5 0h10" />
+        </svg>
+      ) : (
+        <Icon name={choice === 'dark' ? 'moon' : 'sun'} size={18} />
+      )}
+      <select aria-label="Theme" value={choice} onChange={(event) => setTheme(event.target.value)}>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
+        <path d="m4 6 4 4 4-4" />
+      </svg>
+    </label>
   );
 }

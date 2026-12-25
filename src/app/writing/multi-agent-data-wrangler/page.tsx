@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -46,7 +46,7 @@ export default function MultiAgentDataWranglerArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 Data Engineering
                             </p>
 
@@ -58,7 +58,7 @@ export default function MultiAgentDataWranglerArticle() {
                                 Making the data cleaning process auditable, configurable, and composable with a DAG-based executor.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Mar 2025 · 8 min read
                             </p>
 
@@ -101,7 +101,7 @@ export default function MultiAgentDataWranglerArticle() {
 
                             {/* Section: Transformations as a DAG */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Transformations as a DAG
                                 </h2>
                                 <div className="space-y-6">
@@ -110,7 +110,7 @@ export default function MultiAgentDataWranglerArticle() {
                                     </p>
 
                                     <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber-600 dark:text-amber-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber-800 dark:text-amber-400 mb-2">
                                             Why ordering matters
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -147,7 +147,7 @@ export default function MultiAgentDataWranglerArticle() {
                                             { title: 'Consistency', desc: 'Checks value distributions' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
@@ -185,7 +185,7 @@ export default function MultiAgentDataWranglerArticle() {
                                     </p>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Leakage Detector
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -206,7 +206,7 @@ export default function MultiAgentDataWranglerArticle() {
                                         { title: 'Execution Engine', desc: 'The pipeline was load-tested up to 200K rows × 42 columns, enough for its intended use. At significantly larger scale, transformation execution should be pushed to Polars or Spark — pandas stops being the right tool at that point.' },
                                     ].map((item) => (
                                         <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     ))}
@@ -223,7 +223,7 @@ export default function MultiAgentDataWranglerArticle() {
                                     href="https://github.com/AbhijeetP21/multi-agent-data-wrangler"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     <Icon name="github" size={14} />
                                     View Source Code
@@ -233,7 +233,7 @@ export default function MultiAgentDataWranglerArticle() {
                                     href="https://multi-agent-data-wrangler.streamlit.app/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     Live Demo
                                     <Icon name="arrow-up-right" size={12} />
@@ -247,7 +247,7 @@ export default function MultiAgentDataWranglerArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

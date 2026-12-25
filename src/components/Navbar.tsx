@@ -15,18 +15,21 @@ const links = [
 ];
 
 export function Navbar() {
+  const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
-    const wide = window.matchMedia('(min-width: 850px)');
-    const close = () => menu.current?.close();
+    // The trigger disappears when the full navigation fits, including after text resizing.
+    const observer = new ResizeObserver(() => {
+      if (!trigger.current?.offsetWidth) menu.current?.close();
+    });
+    if (trigger.current) observer.observe(trigger.current);
     update();
     window.addEventListener('scroll', update, { passive: true });
-    wide.addEventListener('change', close);
     return () => {
       window.removeEventListener('scroll', update);
-      wide.removeEventListener('change', close);
+      observer.disconnect();
     };
   }, []);
 
@@ -39,12 +42,13 @@ export function Navbar() {
   return (
     <header className={scrolled ? 'mast pinned' : 'mast'}>
       <div className="frame">
-        <a className="signature" href="#main-content" aria-label="Abhijeet Pachpute, back to top">
+        <a className="signature" href="#main-content" aria-label="ap. Abhijeet Pachpute, back to top">
           ap<span>.</span>
         </a>
         <nav aria-label="Main">{items}</nav>
         <ThemeToggle />
         <button
+          ref={trigger}
           className="menu-trigger"
           aria-haspopup="dialog"
           aria-label="Open menu"

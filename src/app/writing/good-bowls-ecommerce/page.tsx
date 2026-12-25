@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -46,7 +46,7 @@ export default function GoodBowlsArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 Full-Stack Engineering
                             </p>
 
@@ -58,7 +58,7 @@ export default function GoodBowlsArticle() {
                                 Engineering a scalable food ordering system with three-tier architecture, secure payment processing, and modern state management.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Jan 2026 · 12 min read
                             </p>
 
@@ -91,7 +91,7 @@ export default function GoodBowlsArticle() {
 
                             {/* Section: Architecture Overview */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Three-Tier Architecture
                                 </h2>
                                 <div className="space-y-6">
@@ -128,7 +128,7 @@ export default function GoodBowlsArticle() {
 
                                     <div className="grid sm:grid-cols-2 gap-4 mb-6">
                                         <div className="border-l-2 border-emerald-500 pl-6 space-y-2">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50">Benefits</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">Benefits</h3>
                                             <ul className="space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
                                                 <li className="flex items-start gap-2">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
@@ -145,7 +145,7 @@ export default function GoodBowlsArticle() {
                                             </ul>
                                         </div>
                                         <div className="border-l-2 border-amber-500 pl-6 space-y-2">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50">Tradeoffs</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">Tradeoffs</h3>
                                             <ul className="space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
                                                 <li className="flex items-start gap-2">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
@@ -190,7 +190,7 @@ export default function GoodBowlsArticle() {
                                                     <span className="text-emerald-500 font-bold text-sm">{item.num}</span>
                                                 </div>
                                                 <div>
-                                                    <h4 className="font-semibold text-zinc-950 dark:text-zinc-50">{item.title}</h4>
+                                                    <h3 className="font-semibold text-zinc-950 dark:text-zinc-50">{item.title}</h3>
                                                     <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
                                                 </div>
                                             </div>
@@ -201,7 +201,7 @@ export default function GoodBowlsArticle() {
 
                             {/* Section: Custom Bowl Builder */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     The Custom Bowl Builder Challenge
                                 </h2>
                                 <div className="space-y-6">
@@ -212,7 +212,7 @@ export default function GoodBowlsArticle() {
                                         I solved this with a <strong className="text-zinc-950 dark:text-zinc-50">component-local state machine</strong> that tracks selections, then calculates price on-the-fly. When the user clicks &quot;Add to Cart,&quot; it dispatches to Redux with the complete specification.
                                     </p>
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Design Note
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -232,7 +232,7 @@ export default function GoodBowlsArticle() {
                                         The authentication flow uses JWTs with a design choice: the payload includes both a <strong className="text-zinc-950 dark:text-zinc-50">user ID and an admin role flag</strong>. This eliminates database lookups on every request just to check permissions.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="text-zinc-500 mb-2">{'// Token Generation'}</div>
                                         <div>
                                             <span className="text-purple-400">const</span> <span className="text-blue-300">payload</span> = {'{'} <span className="text-emerald-400">_id</span>: user._id, <span className="text-emerald-400">isAdmin</span>: user.isAdmin {'}'};
@@ -248,14 +248,14 @@ export default function GoodBowlsArticle() {
                                             { title: 'Password Security', desc: 'Passwords are hashed with bcrypt using async operations (`await bcrypt.hash()`) to avoid blocking Node.js\'s event loop. Salt rounds are configurable via environment variables.' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5 mt-6">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber-600 dark:text-amber-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber-800 dark:text-amber-400 mb-2">
                                             Tradeoff
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -275,7 +275,7 @@ export default function GoodBowlsArticle() {
                                         Payment processing follows Stripe&apos;s recommended pattern: the client collects card details using <strong className="text-zinc-950 dark:text-zinc-50">Stripe Elements</strong> (PCI-compliant inputs), the backend creates a PaymentIntent, and the client confirms payment.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="text-zinc-500 mb-4">{'// Payment Flow'}</div>
                                         <div className="space-y-2 text-sm">
                                             <div className="flex items-center gap-3">
@@ -306,7 +306,7 @@ export default function GoodBowlsArticle() {
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-red-500/30 bg-red-500/5">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-red-600 dark:text-red-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-red-700 dark:text-red-400 mb-2">
                                             Key Insight
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -318,7 +318,7 @@ export default function GoodBowlsArticle() {
 
                             {/* Section: Database Design */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Database Design Patterns
                                 </h2>
                                 <div className="space-y-6">
@@ -360,7 +360,7 @@ export default function GoodBowlsArticle() {
                                             { title: 'Serverless', desc: 'Move to functions with better cold start characteristics' },
                                         ].map((item) => (
                                             <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                                <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                             </div>
                                         ))}
@@ -403,7 +403,7 @@ export default function GoodBowlsArticle() {
                                         <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-lg mb-4">
                                             Middleware Composition
                                         </h3>
-                                        <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm overflow-x-auto text-zinc-300">
+                                        <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm overflow-x-auto text-zinc-300">
                                             <span className="text-zinc-300">router.</span><span className="text-emerald-400">post</span><span className="text-zinc-300">(</span><span className="text-amber-400">&apos;/admin/bowls&apos;</span><span className="text-zinc-300">, </span><span className="text-blue-300">auth</span><span className="text-zinc-300">, </span><span className="text-blue-300">isAdmin</span><span className="text-zinc-300">, </span><span className="text-blue-300">validateBowl</span><span className="text-zinc-300">, </span><span className="text-blue-300">createBowl</span><span className="text-zinc-300">);</span>
                                         </div>
                                         <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-4 leading-relaxed">
@@ -479,7 +479,7 @@ export default function GoodBowlsArticle() {
                                     href="https://goodbowls.vercel.app"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     Live Demo
                                     <Icon name="arrow-up-right" size={12} />
@@ -488,7 +488,7 @@ export default function GoodBowlsArticle() {
                                     href="https://github.com/AbhijeetP21/Good_Bowls"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     <Icon name="github" size={14} />
                                     View Source Code
@@ -503,7 +503,7 @@ export default function GoodBowlsArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>

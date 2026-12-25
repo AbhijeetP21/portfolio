@@ -51,6 +51,7 @@
   align-items: center;
 }
 .mast .frame {
+  container: mast / inline-size;
   height: 86px;
   gap: 25px;
   transition: height 0.2s;
@@ -73,7 +74,7 @@
 }
 .mast nav {
   gap: clamp(20px, 2.45vw, 40px);
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 650;
 }
 .mast nav a {
@@ -117,7 +118,7 @@
   align-items: stretch;
   gap: 12px;
   padding: 14px 26px;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .mast dialog button {
   align-self: flex-end;
@@ -157,7 +158,7 @@ body:has(.mast dialog[open]) {
   gap: 12px;
   align-items: center;
   font-weight: 650;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .role:before {
   flex: none;
@@ -181,7 +182,7 @@ body:has(.mast dialog[open]) {
   margin: 22px 0 25px -0.055em;
 }
 .intro {
-  font-size: clamp(17px, 1.34vw, 21px);
+  font-size: clamp(1.0625rem, 1.34vw, 1.3125rem);
   line-height: 1.55;
   max-width: min(39vw, 480px);
   font-weight: 500;
@@ -196,7 +197,7 @@ body:has(.mast dialog[open]) {
 .action {
   justify-content: center;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 0.9375rem;
   gap: 13px;
   border: 1px solid var(--line);
   border-radius: 99px;
@@ -255,7 +256,7 @@ body:has(.mast dialog[open]) {
   padding: clamp(22px, 3vw, 46px);
 }
 .showcase figure ol p:first-of-type {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .showcase figure ol li:not(:last-child) {
   padding-bottom: 36px;
@@ -314,7 +315,7 @@ body:has(.mast dialog[open]) {
 }
 #contact p {
   max-width: 510px;
-  font-size: 18px;
+  font-size: 1.125rem;
   margin: 20px 0;
 }
 .address {
@@ -331,7 +332,7 @@ body:has(.mast dialog[open]) {
   gap: 0 26px;
   flex-wrap: wrap;
   font-weight: 650;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 #contact .profiles {
   gap: 0 26px;
@@ -381,17 +382,21 @@ body:has(.mast dialog[open]) {
     max-width: 46vw;
   }
 }
-@media (max-width: 849px) {
+@media (width < 60rem) {
   .mast .frame {
     height: 70px;
     gap: 4px;
   }
+}
+@container mast (width < 51rem) {
   .mast .frame nav {
     display: none;
   }
   .mast .menu-trigger {
     display: flex;
   }
+}
+@media (max-width: 849px) {
   .intro {
     max-width: 440px;
   }
@@ -420,7 +425,7 @@ body:has(.mast dialog[open]) {
   }
   .role,
   .action {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .actions {
     gap: 10px;
@@ -432,7 +437,7 @@ body:has(.mast dialog[open]) {
     min-height: 46px;
   }
   .intro {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .showcases {
     margin-bottom: 24px;
@@ -440,7 +445,7 @@ body:has(.mast dialog[open]) {
   #contact nav,
   #contact .profiles {
     gap: 0 16px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   #contact .landscape {
     width: 165%;
@@ -448,14 +453,12 @@ body:has(.mast dialog[open]) {
     margin: 0 0 0 -42%;
   }
   #contact p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   #contact .profiles {
     width: 100%;
   }
-  .address a {
-    overflow-wrap: anywhere;
-  }
+
   .address button {
     flex: none;
     justify-content: center;
@@ -465,8 +468,8 @@ body:has(.mast dialog[open]) {
 /* Foldable covers and narrow split-screen windows. */
 @media (max-width: 319px) {
   .role {
-    font-size: 13px;
-    gap: 8px;
+    font-size: 0.875rem;
+    gap: 6px;
   }
   .actions {
     gap: 7px;
@@ -482,10 +485,10 @@ body:has(.mast dialog[open]) {
     column-gap: 12px;
   }
   #contact nav {
-    font-size: 13px;
+    font-size: 0.875rem;
   }
   .address {
-    font-size: 16px;
+    font-size: 1rem;
     gap: 4px;
   }
   .portfolio h2 {
@@ -541,10 +544,10 @@ body:has(.mast dialog[open]) {
     margin: 10px 0 12px;
   }
   .role {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .intro {
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.4;
     max-width: min(57vw, 400px);
   }
@@ -553,9 +556,61 @@ body:has(.mast dialog[open]) {
     gap: 10px;
   }
   .action {
-    font-size: 14px;
+    font-size: 0.875rem;
     min-height: 44px;
     padding-inline: 16px;
     gap: 8px;
+  }
+}
+
+/* Keep titles and reading text aligned to the same gutter. */
+.portfolio h2,
+#contact h2 {
+  margin-inline-start: -1px;
+  text-wrap: balance;
+}
+.portfolio h3 {
+  text-wrap: pretty;
+}
+.portfolio :is(p, li).text-sm:not(.font-mono),
+.portfolio dd {
+  font-size: 1rem;
+  line-height: 1.625;
+}
+.portfolio .showcase figcaption {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+#experience ul {
+  max-width: 76ch;
+}
+#contact small {
+  font-size: 0.875rem;
+}
+#contact nav {
+  row-gap: 0.25rem;
+}
+.role {
+  text-wrap: balance;
+}
+.address a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  .mast .frame {
+    gap: 2px;
+  }
+  .mast dialog nav {
+    padding-inline: 1rem;
+  }
+  .mast dialog nav a {
+    overflow-wrap: anywhere;
+  }
+  #contact .profiles {
+    row-gap: 0;
+  }
+  .portfolio .container,
+  #contact .frame {
+    overflow-wrap: anywhere;
   }
 }

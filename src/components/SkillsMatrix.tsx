@@ -30,6 +30,7 @@ export function SkillsMatrix() {
                     <span className="text-zinc-700 dark:text-zinc-300">{item.name}</span>
                     <span
                       className="font-mono text-sm tracking-[0.2em] text-emerald-700 dark:text-emerald-400 shrink-0"
+                      role="img"
                       title={item.tier}
                       aria-label={item.tier}
                     >

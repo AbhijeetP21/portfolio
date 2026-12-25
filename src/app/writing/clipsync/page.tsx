@@ -7,7 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 
 function CodeChip({ children }: { children: React.ReactNode }) {
     return (
-        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-[13px] font-mono text-emerald-600 dark:text-emerald-400">
+        <code className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-1.5 py-0.5 rounded text-sm font-mono text-emerald-600 dark:text-emerald-400">
             {children}
         </code>
     );
@@ -46,7 +46,7 @@ export default function ClipSyncArticle() {
 
                         {/* Article Header */}
                         <header className="mb-16">
-                            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
+                            <p className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-4">
                                 Full-Stack Engineering
                             </p>
 
@@ -58,7 +58,7 @@ export default function ClipSyncArticle() {
                                 Syncing clipboard items, links, and files across devices instantly using PostgreSQL, RLS, and Next.js.
                             </p>
 
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-500 mt-5">
+                            <p className="font-mono text-sm text-zinc-500 dark:text-zinc-400 mt-5">
                                 Jun 2026 · 10 min read
                             </p>
 
@@ -97,7 +97,7 @@ export default function ClipSyncArticle() {
                                         That sounds like it should be insecure. It is not, because authorization is handled at the right layer.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="text-zinc-500 mb-2">{'//'} Client initialization</div>
                                         <div>
                                             <span className="text-purple-400">const</span> <span className="text-blue-300">supabase</span> = <span className="text-emerald-400">createBrowserClient</span>(
@@ -148,9 +148,9 @@ export default function ClipSyncArticle() {
                                             <div key={item.table} className="flex flex-col p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
                                                 <div className="flex items-center justify-between gap-2 mb-2">
                                                     <span className="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">{item.table}</span>
-                                                    <span className="text-[11px] px-2 py-0.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 rounded font-mono">{item.policy}</span>
+                                                    <span className="text-sm px-2 py-0.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 rounded font-mono">{item.policy}</span>
                                                 </div>
-                                                <p className="text-xs text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+                                                <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
                                             </div>
                                         ))}
                                     </div>
@@ -159,7 +159,7 @@ export default function ClipSyncArticle() {
 
                             {/* Section: Keeping Files Private */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Keeping Files Private
                                 </h2>
                                 <div className="space-y-6">
@@ -178,14 +178,14 @@ export default function ClipSyncArticle() {
                                             { type: 'Downloads', desc: 'Use a short-lived signed URL (about one minute) with the download option so the browser saves the file with its original name.' },
                                         ].map((item) => (
                                             <div key={item.type} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 shrink-0 sm:w-28">{item.type}</span>
+                                                <span className="font-mono text-sm text-emerald-600 dark:text-emerald-400 shrink-0 sm:w-28">{item.type}</span>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
                                             </div>
                                         ))}
                                     </div>
 
                                     <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 mt-6">
-                                        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
+                                        <p className="font-mono text-sm uppercase tracking-[0.15em] text-emerald-600 dark:text-emerald-400 mb-2">
                                             Security Configuration
                                         </p>
                                         <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -208,7 +208,7 @@ export default function ClipSyncArticle() {
                                         For live updates, the <CodeChip>useClips</CodeChip> and <CodeChip>useSavedPages</CodeChip> hooks subscribe to Postgres change events via <strong className="text-zinc-950 dark:text-zinc-50">Supabase Realtime</strong>, filtered to the current user&apos;s <CodeChip>user_id</CodeChip>.
                                     </p>
 
-                                    <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
+                                    <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-8 overflow-x-auto text-zinc-300">
                                         <div className="text-zinc-500 mb-2">{'//'} Realtime subscription (simplified)</div>
                                         <div>
                                             <span className="text-blue-300">supabase</span>
@@ -263,7 +263,7 @@ export default function ClipSyncArticle() {
                                             That looks fine until you delete the original clip. Deleting a clip removes its associated storage object. The saved note row still exists, but it now references a path with no file behind it. The note has a filename and no content.
                                         </p>
 
-                                        <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-4 overflow-x-auto text-zinc-300">
+                                        <div tabIndex={0} className="bg-zinc-950 rounded-xl border border-zinc-800 p-6 font-mono text-sm mb-4 overflow-x-auto text-zinc-300">
                                             <div className="text-zinc-500 mb-2">{'//'} Copy the file on save so each record owns a separate object</div>
                                             <div>
                                                 <span className="text-purple-400">const</span> &#123; <span className="text-blue-300">data</span> &#125; = <span className="text-purple-400">await</span> <span className="text-blue-300">supabase</span>.<span className="text-blue-300">storage</span>
@@ -277,7 +277,7 @@ export default function ClipSyncArticle() {
                                         </div>
 
                                         <div className="p-5 rounded-xl border border-amber-500/30 bg-amber-500/5">
-                                            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-amber-600 dark:text-amber-400 mb-2">
+                                            <p className="font-mono text-sm uppercase tracking-[0.15em] text-amber-800 dark:text-amber-400 mb-2">
                                                 Lesson Learned
                                             </p>
                                             <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -319,7 +319,7 @@ export default function ClipSyncArticle() {
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
                                                     The drag listeners were attached to the entire card element. This intercepted pointer events, so clicking delete or any other button on the card did nothing because the drag handler saw it first.
                                                 </p>
-                                                <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-3">
+                                                <p className="text-sm font-mono text-emerald-600 dark:text-emerald-400 mt-3">
                                                     Fix: Moved listeners to a dedicated drag handle and added a minimum drag distance constraint.
                                                 </p>
                                             </div>
@@ -328,7 +328,7 @@ export default function ClipSyncArticle() {
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
                                                     Saving the new position used an upsert. Postgres executes the insert path of an upsert first, before checking for a conflict. The rows were missing NOT NULL columns that exist on the original insert, so Postgres errored before it ever reached the conflict resolution step.
                                                 </p>
-                                                <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-3">
+                                                <p className="text-sm font-mono text-emerald-600 dark:text-emerald-400 mt-3">
                                                     Fix: Replaced the upsert with individual update statements targeting each row&apos;s position.
                                                 </p>
                                             </div>
@@ -357,7 +357,7 @@ export default function ClipSyncArticle() {
 
                             {/* Section: Email */}
                             <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 p-8">
-                                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
+                                <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400 mb-6">
                                     Email That Actually Arrives
                                 </h2>
                                 <div className="space-y-6">
@@ -374,7 +374,7 @@ export default function ClipSyncArticle() {
                                             { name: 'DMARC', desc: 'Defines how the receiver should handle emails that fail SPF or DKIM checks, providing reports back.' },
                                         ].map((item) => (
                                             <div key={item.name} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                                <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 sm:w-28">{item.name}</span>
+                                                <span className="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400 shrink-0 sm:w-28">{item.name}</span>
                                                 <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
                                             </div>
                                         ))}
@@ -395,7 +395,7 @@ export default function ClipSyncArticle() {
                                         { title: 'Database Functions', desc: 'Migrate reordering calculations to a database RPC function to prevent multiple sequential client updates and preserve atomicity.' },
                                     ].map((item) => (
                                         <div key={item.title} className="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                                            <h4 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h4>
+                                            <h3 className="font-semibold text-zinc-950 dark:text-zinc-50 text-base mb-2">{item.title}</h3>
                                             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                                         </div>
                                     ))}
@@ -412,7 +412,7 @@ export default function ClipSyncArticle() {
                                     href="https://github.com/AbhijeetP21/ClipSync"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     <Icon name="github" size={14} />
                                     View Source Code
@@ -422,7 +422,7 @@ export default function ClipSyncArticle() {
                                     href="https://clipsync.abhijeetpachpute.com"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 font-mono text-xs text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-2 font-mono text-sm text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                 >
                                     Live Demo
                                     <Icon name="arrow-up-right" size={12} />
@@ -436,7 +436,7 @@ export default function ClipSyncArticle() {
 
             {/* Footer */}
             <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-500">
+                <div className="container mx-auto px-6 max-w-5xl flex flex-col sm:flex-row justify-between gap-2 font-mono text-sm text-zinc-500 dark:text-zinc-400">
                     <p>&copy; {new Date().getFullYear()} Abhijeet Sandip Pachpute</p>
                     <p>United States</p>
                 </div>
