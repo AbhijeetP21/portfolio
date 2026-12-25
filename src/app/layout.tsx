@@ -1,66 +1,68 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from 'next-themes';
-import '@fortawesome/fontawesome-free/css/all.min.css';
 import './globals.css';
 
-// Optimized font loading via next/font (self-hosted, no external requests)
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
+const manrope = localFont({
+  src: '../fonts/manrope-latin-wght-normal.woff2',
+  variable: '--font-sans',
+  weight: '200 800',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
+const jetbrainsMono = localFont({
+  src: '../fonts/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-mono',
+  weight: '100 800',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.abhijeetpachpute.com';
+const title = 'Abhijeet Sandip Pachpute · Software Engineer (AI)';
+const description = 'Software engineer building AI agents, retrieval systems, and backend services at Paxel AI. MS in Computer Science from the University of Utah.';
 
 export const metadata: Metadata = {
-  title: 'Abhijeet Pachpute | Software • AI • Security',
-  description: 'Portfolio of Abhijeet Pachpute — MS CS @ University of Utah. Software engineering, AI/ML, and cybersecurity.',
+  title,
+  description,
   keywords: [
     'Abhijeet Pachpute',
-    'Software Engineer',
+    'Abhijeet Sandip Pachpute',
     'AI Engineer',
+    'ML Engineer',
     'Machine Learning',
-    'Cybersecurity',
+    'LLM',
+    'RAG',
+    'Agents',
+    'Software Engineer',
+    'Full Stack Developer',
     'University of Utah',
     'Computer Science',
-    'Full Stack Developer',
-    'React',
     'Python',
-    'Java',
-    'AWS',
+    'TypeScript',
   ],
-  authors: [{ name: 'Abhijeet Pachpute' }],
-  creator: 'Abhijeet Pachpute',
-  publisher: 'Abhijeet Pachpute',
+  authors: [{ name: 'Abhijeet Sandip Pachpute' }],
+  creator: 'Abhijeet Sandip Pachpute',
+  publisher: 'Abhijeet Sandip Pachpute',
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'Abhijeet Pachpute | Software • AI • Security',
-    description: 'MS CS @ University of Utah. Building production software, shipping applied AI, and caring obsessively about security and reliability.',
-    siteName: 'Abhijeet Pachpute Portfolio',
+    title,
+    description,
+    siteName: 'Abhijeet Sandip Pachpute',
     images: [
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Abhijeet Pachpute - Building Intelligent & Secure Systems',
+        alt: title,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Abhijeet Pachpute | Software • AI • Security',
-    description: 'MS CS @ University of Utah. Building production software, shipping applied AI, and caring obsessively about security and reliability.',
+    title,
+    description,
     images: [`${siteUrl}/og-image.png`],
   },
   robots: {
@@ -87,12 +89,14 @@ export default function RootLayout({
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Abhijeet Pachpute',
-    jobTitle: 'Software Engineer | AI Engineer | Security Specialist',
+    name: 'Abhijeet Sandip Pachpute',
+    alternateName: 'Abhi',
+    jobTitle: 'Software Engineer (AI)',
     url: siteUrl,
     sameAs: [
       'https://linkedin.com/in/abhijeet-pachpute/',
       'https://github.com/AbhijeetP21',
+      'https://scholar.google.com/citations?user=1aG6rS8AAAAJ',
     ],
     alumniOf: {
       '@type': 'EducationalOrganization',
@@ -100,16 +104,18 @@ export default function RootLayout({
     },
     email: 'abhijeetsp21@gmail.com',
     knowsAbout: [
-      'Software Engineering',
       'Artificial Intelligence',
       'Machine Learning',
-      'Cybersecurity',
+      'LLM Applications',
+      'Retrieval-Augmented Generation',
+      'Software Engineering',
       'Full Stack Development',
+      'Cybersecurity',
     ],
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -122,8 +128,8 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </head>
-      <body className="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-200 selection:bg-primary-500 selection:text-white antialiased overflow-x-hidden">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <body className="bg-[#fffdf8] text-zinc-900 dark:bg-[#0a1426] dark:text-zinc-300 selection:bg-emerald-500/25 antialiased overflow-x-hidden">
+        <ThemeProvider attribute="class" defaultTheme="light">
           {children}
         </ThemeProvider>
         <Analytics />

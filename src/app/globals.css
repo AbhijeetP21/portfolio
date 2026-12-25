@@ -2,19 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Google Fonts loaded via <link> in layout.tsx for better performance */
 
 /* --- Theme variables --- */
 :root {
-  --scroll-track: #f1f5f9;
-  --scroll-thumb: #cbd5e1;
-  --scroll-thumb-hover: #94a3b8;
+  --scroll-track: #f4f4f5;
+  --scroll-thumb: #d4d4d8;
+  --scroll-thumb-hover: #a1a1aa;
+  --interaction-border: #2459bb;
+  --interaction-tint: rgba(36, 89, 187, 0.045);
+  --interaction-shadow: 0 12px 28px -16px rgba(24, 24, 27, 0.22);
 }
 
 .dark {
-  --scroll-track: #0f172a;
-  --scroll-thumb: #334155;
-  --scroll-thumb-hover: #475569;
+  --scroll-track: #0a0a0c;
+  --scroll-thumb: #27272a;
+  --scroll-thumb-hover: #3f3f46;
+  --interaction-border: #8ebaff;
+  --interaction-tint: rgba(142, 186, 255, 0.055);
+  --interaction-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+}
+
+/* Shared feedback keeps the ink / blue palette in both themes.
+   Individual translate composes with the existing scroll-reveal transform. */
+.interactive-button {
+  transition: translate 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.interactive-card {
+  transition: translate 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.interactive-row {
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.interactive-button:focus-visible {
+  box-shadow: var(--interaction-shadow);
+}
+
+/* Theme border utilities include an ancestor selector. The root scope keeps
+   interaction states above those defaults in both themes, without !important. */
+:root .interactive-card:focus-within {
+  border-color: var(--interaction-border);
+  box-shadow: var(--interaction-shadow);
+}
+
+:root .interactive-card-flat:focus-within {
+  box-shadow: inset 0 2px var(--interaction-border);
+}
+
+.interactive-row:focus-visible {
+  background-color: var(--interaction-tint);
+  box-shadow: inset 3px 0 var(--interaction-border);
+}
+
+/* Hover motion is for precise pointers; touch keeps immediate press feedback. */
+@media (hover: hover) and (pointer: fine) {
+  .interactive-button:hover {
+    translate: 0 -2px;
+    box-shadow: var(--interaction-shadow);
+  }
+
+  :root .interactive-card:hover {
+    translate: 0 -3px;
+    border-color: var(--interaction-border);
+    box-shadow: var(--interaction-shadow);
+  }
+
+  /* The compact project grid shares edges: highlight without lifting a tile. */
+  :root .interactive-card-flat:hover,
+  :root .interactive-card-flat:focus-within {
+    translate: none;
+    box-shadow: inset 0 2px var(--interaction-border);
+  }
+
+  .interactive-row:hover {
+    background-color: var(--interaction-tint);
+    box-shadow: inset 3px 0 var(--interaction-border);
+  }
+}
+
+.interactive-button:active {
+  translate: 0 1px;
+  box-shadow: none;
 }
 
 /* Custom Scrollbar */
@@ -37,22 +108,20 @@
 
 /* Gradient Text */
 .text-gradient {
-  background: linear-gradient(to right, #818cf8, #34d399);
+  background: linear-gradient(to right, #818cf8, #8ebaff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glass surfaces (auto adapts) */
+/* Card surfaces (used by the writing pages; matches homepage cards) */
 .glass-surface {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(30, 41, 59, 0.70);
+  border: 1px solid #27272a;
+  background: rgba(24, 24, 27, 0.4);
 }
 
 .light .glass-surface {
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
 }
 
 /* Mobile menu - clean styles */
@@ -62,17 +131,13 @@
   }
 }
 
-/* Card hover feedback */
-.content-card:hover {
-  border-color: rgba(16, 185, 129, 0.30);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
-              0 0 0 1px rgba(16, 185, 129, 0.1);
+/* Legacy class kept for the writing pages; tilt removed, subtle hover only */
+.tilt-card:hover {
+  border-color: #3f3f46;
 }
 
-.dark .content-card:hover {
-  border-color: rgba(16, 185, 129, 0.22);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
-              0 0 0 1px rgba(16, 185, 129, 0.15);
+.light .tilt-card:hover {
+  border-color: #a1a1aa;
 }
 
 /* Animations */
@@ -207,21 +272,21 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--interaction-border);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* Specific focus styles for rounded elements */
 .rounded-full:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--interaction-border);
   outline-offset: 3px;
 }
 
 /* Focus styles for cards and glass surfaces */
 .glass-surface:focus-visible,
-.content-card:focus-visible {
-  outline: 2px solid #10b981;
+.tilt-card:focus-visible {
+  outline: 2px solid var(--interaction-border);
   outline-offset: 2px;
 }
 
@@ -229,7 +294,7 @@ select:focus-visible,
 .skip-link {
   position: absolute;
   left: 0;
-  background: #6366f1;
+  background: #164ca7;
   color: white;
   padding: 8px 16px;
   z-index: 100;
@@ -251,6 +316,11 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .interactive-button,
+  .interactive-card {
+    translate: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }
