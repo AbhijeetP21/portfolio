@@ -335,69 +335,93 @@ html {
 }
 
 .theme-choice {
+  --step: 36px;
   display: inline-flex;
-  align-items: center;
-  position: relative;
   flex: none;
-  color: inherit;
+  position: relative;
+  isolation: isolate;
+  padding: 2px;
+  background: rgb(28 42 62 / 5%);
+  border: 1px solid rgb(28 42 62 / 22%);
+  border-radius: 99px;
+  color: #4b586a;
 }
-.theme-choice svg {
+.dark .theme-choice {
+  background: #141418;
+  border-color: #37373e;
+  color: #aaaab6;
+}
+.theme-choice::before {
+  content: "";
   position: absolute;
-  pointer-events: none;
+  width: var(--step);
+  height: var(--step);
+  background: #102546;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.theme-choice svg:first-child {
-  left: 8px;
+.dark .theme-choice::before {
+  background: #fafafa;
 }
-.theme-choice svg:last-child {
-  right: 6px;
+.theme-choice[data-theme="light"]::before {
+  transform: translateX(100%);
 }
-.theme-choice select {
-  appearance: none;
-  min-height: 44px;
-  padding: 0 1.625rem 0 2rem;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  background: transparent;
-  color: inherit;
-  border-radius: 12px;
+.theme-choice[data-theme="dark"]::before {
+  transform: translateX(200%);
+}
+.theme-choice label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--step);
+  height: var(--step);
   cursor: pointer;
 }
-.theme-choice option {
-  color: CanvasText;
-  background: Canvas;
+.theme-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
-.theme-choice:hover {
-  background: rgb(100 116 139 / 10%);
-  border-radius: 12px;
+.theme-choice input:checked + svg {
+  color: white;
+}
+.dark .theme-choice input:checked + svg {
+  color: #111116;
+}
+.theme-choice label:has(:focus-visible) {
+  outline: 2px solid var(--interaction-border);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .theme-choice label:hover {
+    color: var(--interaction-border);
+  }
+}
+@media (pointer: coarse) {
+  .theme-choice {
+    --step: 40px;
+  }
+  .theme-choice input {
+    height: 44px;
+    top: -2px;
+  }
+}
+@media (forced-colors: active) {
+  .theme-choice label:has(:checked) {
+    border: 3px solid Highlight;
+    border-radius: 50%;
+  }
 }
 .writing-pages {
   overflow-wrap: anywhere;
 }
 .writing-pages > header nav {
   container-type: inline-size;
-}
-@container (width < 16rem) {
-  .theme-choice select {
-    width: 50px;
-    padding: 0;
-    opacity: 0;
-  }
-  .theme-choice:focus-within {
-    outline: 2px solid var(--interaction-border);
-    border-radius: 8px;
-  }
-}
-@media (forced-colors: active) {
-  .theme-choice svg {
-    display: none;
-  }
-  .theme-choice select {
-    appearance: auto;
-    opacity: 1;
-    width: auto;
-    padding: 0;
-  }
 }
 :where(main, footer) :is(a, button, summary, [tabindex]) {
   scroll-margin-block: 6rem 1rem;
@@ -409,12 +433,15 @@ article :is(p, li) {
   line-height: 1.65;
 }
 
-@container (width < 16rem) {
+@container (width < 22rem) {
   .writing-pages > header nav > div {
     gap: 8px;
   }
   .writing-pages > header nav > div a {
     font-size: 0.875rem;
+  }
+  .writing-pages > header nav .theme-choice {
+    --step: 34px;
   }
 }
 @media (max-width: 40rem) {

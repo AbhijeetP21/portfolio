@@ -6,7 +6,7 @@ import { Profiles, resume } from './Profiles';
 export function Hero() {
   return (
     <section className="summit" id="about">
-      <Image src="/ridge.webp" alt="" fill priority unoptimized className="landscape" />
+      <Image src="/ridge.webp" alt="" width={1881} height={836} priority unoptimized className="landscape" />
       <div className="frame">
         <p className="role">{experiences[0].title} at {experiences[0].company}</p>
         <h1>

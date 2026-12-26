@@ -142,10 +142,22 @@ body:has(.mast dialog[open]) {
   z-index: -1;
   mask-image: linear-gradient(transparent, #000 26%);
 }
-.summit .landscape {
-  top: auto !important;
-  height: auto !important;
+
+/* Keep the sun circular and the treeline on the bottom edge at every aspect ratio. */
+.summit {
+  --ridge-width: 100vw;
+  --ridge-right: 0px;
+  min-height: min(100svh, 78vw);
 }
+.summit .landscape {
+  position: absolute;
+  bottom: 0;
+  right: var(--ridge-right);
+  max-width: none;
+  width: var(--ridge-width);
+  height: auto;
+}
+
 .dark .landscape {
   filter: invert(1) hue-rotate(180deg) saturate(1.45);
   mix-blend-mode: screen;
@@ -302,7 +314,7 @@ body:has(.mast dialog[open]) {
 }
 @media (min-width: 2000px) {
   .summit .frame {
-    padding-bottom: 20vw;
+    padding-bottom: max(20vw, 300px);
   }
 }
 
@@ -403,12 +415,9 @@ body:has(.mast dialog[open]) {
   .summit .frame {
     padding-block: 113px clamp(25vw, 370px - 25vw, 64vw);
   }
-  /* Cap the crop as a cover display opens into a wider tablet. */
-  .summit .landscape {
-    max-width: none;
-    width: clamp(100%, 780px, 182%) !important;
-    left: auto !important;
-    right: clamp(-17vw, 20vw - 156px, 0px) !important;
+  .summit {
+    --ridge-width: clamp(100vw, 780px, 182vw);
+    --ridge-right: clamp(-17vw, 20vw - 156px, 0px);
   }
 }
 @media (max-width: 640px) {
@@ -535,9 +544,10 @@ body:has(.mast dialog[open]) {
   .summit .frame {
     padding-block: 62px max(88px, 14vw);
   }
-  .summit .landscape {
-    width: 100% !important;
-    right: 0 !important;
+  .summit {
+    --ridge-width: 100vw;
+    --ridge-right: 0px;
+    min-height: 0;
   }
   .summit h1 {
     font-size: clamp(42px, 6.6vw, 60px);
@@ -612,5 +622,40 @@ body:has(.mast dialog[open]) {
   .portfolio .container,
   #contact .frame {
     overflow-wrap: anywhere;
+  }
+}
+
+/* The sun sits 30.7% from the right edge of the image. Portrait windows have room for a closer view of the peaks below the actions. */
+@media (orientation: portrait) {
+  .summit {
+    --ridge-width: clamp(135vw, 124svh, 260vw);
+    --ridge-right: min(0px, 42vw - var(--ridge-width) * 0.307);
+    min-height: min(100svh, max(980px, 152vw));
+  }
+  .summit .frame {
+    padding-top: clamp(100px, 14svh, 180px);
+    padding-bottom: calc(var(--ridge-width) * 0.32 + 16px);
+  }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .summit {
+    --ridge-right: min(0px, 48vw - var(--ridge-width) * 0.307);
+  }
+  .summit .frame {
+    padding-top: clamp(88px, 12svh, 132px);
+  }
+}
+@media (min-width: 1001px) and (min-aspect-ratio: 17/9) {
+  .summit .frame {
+    padding-block: clamp(116px, 15svh, 160px) max(120px, 11vw);
+  }
+  .summit h1 {
+    font-size: clamp(74px, 12svh, 122px);
+    margin-block: 16px 20px;
+  }
+}
+@media (min-width: 1850px) and (min-aspect-ratio: 17/9) {
+  .summit .frame {
+    padding-bottom: 17vw;
   }
 }
