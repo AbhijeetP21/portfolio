@@ -44,15 +44,22 @@ function ProjectLinks({ links }: { links: NonNullable<(typeof projects)[number][
   );
 }
 
-function ProjectVisual({ visual, title }: { visual: NonNullable<Project['visual']>; title: string }) {
+function ProjectVisual({ visual, title, links }: {
+  visual: NonNullable<Project['visual']>;
+  title: string;
+  links: Project['links'];
+}) {
+  const destination = visual.kind === 'screenshot' && (links?.demo || links?.writeup || links?.github);
+  const external = destination && destination.startsWith('https://');
+  const action = links?.demo ? 'Try it yourself' : links?.writeup ? 'Read the writeup' : 'View code';
   return (
-    <figure className="min-w-0 self-start rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
+    <figure className="relative min-w-0 self-start rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
       {visual.kind === 'screenshot' ? (
-        <a href={visual.src} target="_blank" rel="noopener noreferrer" className="block p-2" aria-label={`Open ${title} screenshot full size (new tab)`}>
+        <div className="p-2">
           <Image src={visual.src} alt={visual.alt} width={visual.width} height={visual.height}
             sizes="(min-width: 1024px) 540px, (min-width: 768px) 750px, 100vw"
             className="w-full h-auto rounded-md border border-zinc-200 dark:border-zinc-800" />
-        </a>
+        </div>
       ) : (
         <ol aria-label={`${title} architecture`} className="p-5">
           {visual.steps.map((step) => (
@@ -65,7 +72,18 @@ function ProjectVisual({ visual, title }: { visual: NonNullable<Project['visual'
         </ol>
       )}
       <figcaption className="border-t border-zinc-200 dark:border-zinc-800 px-4 py-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {visual.caption}
+        {destination ? (
+          <a
+            href={destination}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+            className="inline-flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4 after:absolute after:inset-0"
+          >
+            {action}
+            <span className="sr-only"> — {title}{external ? ' (opens in a new tab)' : ''}</span>
+            <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={16} />
+          </a>
+        ) : visual.caption}
       </figcaption>
     </figure>
   );
@@ -127,7 +145,7 @@ export function Work() {
                     </details>
                   )}
                 </div>
-                {project.visual && <ProjectVisual visual={project.visual} title={project.title} />}
+                {project.visual && <ProjectVisual visual={project.visual} title={project.title} links={project.links} />}
               </div>
             </article>
           ))}
