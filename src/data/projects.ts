@@ -21,6 +21,31 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Pact',
+    status: 'shipped',
+    featured: true,
+    description:
+      'Share a link to start a private video call with up to four other people. Share your screen, chat during the call, or blur your background without leaving the browser.',
+    visual: {
+      kind: 'screenshot',
+      src: '/projects/pact/landing.png',
+      width: 1200,
+      height: 920,
+      alt: 'Pact’s landing page with controls to start a private video call or join by link.',
+      caption: 'Pact home screen',
+    },
+    highlights: [
+      'WebRTC connects participants in a mesh. If a direct connection fails, a relay can forward encrypted packets.',
+      'MediaPipe blurs backgrounds and optional RNNoise filters microphone noise on the device.',
+      'Supabase handles sign-in, room management, and connection setup.',
+    ],
+    tags: ['WebRTC', 'Next.js', 'TypeScript', 'Supabase'],
+    links: {
+      github: 'https://github.com/AbhijeetP21/Pact',
+      demo: 'https://pact.abhijeetpachpute.com/',
+    },
+  },
+  {
     title: 'Autonomous Web Agent',
     status: 'shipped',
     featured: true,
@@ -35,7 +60,7 @@ export const projects: Project[] = [
       width: 1024,
       height: 837,
       alt: 'Web Agent benchmark dashboard showing 19 successful runs out of 21 and per-task results.',
-      caption: 'Benchmark dashboard · open full-size image',
+      caption: 'Benchmark dashboard',
     },
     description:
       'A general-purpose autonomous web agent that runs multi-step browser workflows from a high-level goal.',
@@ -55,22 +80,16 @@ export const projects: Project[] = [
     title: 'ClipSync',
     status: 'shipped',
     featured: true,
-    outcome: {
-      value: 'Serverless',
-      label: 'cross-device clipboard sync',
-      context: 'Text, files, and links stay in sync with per-user data isolation and no custom backend to operate.',
-    },
     visual: {
-      kind: 'architecture',
-      steps: [
-        { title: 'Your devices', detail: 'Next.js client + authentication' },
-        { title: 'Supabase', detail: 'Postgres + Row Level Security' },
-        { title: 'Live updates', detail: 'Realtime events sync signed-in devices' },
-      ],
-      caption: 'Simplified architecture · authenticated sync',
+      kind: 'screenshot',
+      src: '/projects/clipsync/home.png',
+      width: 1200,
+      height: 920,
+      alt: 'ClipSync shows a clipboard item moving from a phone to a laptop.',
+      caption: 'ClipSync home screen',
     },
     description:
-      'A secure, serverless real-time clipboard manager that syncs text, files, and links across devices instantly, with no custom backend to operate or patch.',
+      'Copy a code snippet on your laptop and pick it up on your phone. ClipSync keeps text, links, images, and PDFs in one private clipboard across your signed-in devices.',
     highlights: [
       'Postgres Row Level Security enforces per-user data isolation at the database layer',
       'Supabase Realtime channels push clipboard changes across devices in milliseconds',
@@ -79,7 +98,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     links: {
       github: 'https://github.com/AbhijeetP21/ClipSync',
-      demo: 'https://clipsync.abhijeetpachpute.com',
+      demo: 'https://clipsync.abhijeetpachpute.com/',
       writeup: '/writing/clipsync',
     },
   },
@@ -98,7 +117,7 @@ export const projects: Project[] = [
       width: 2706,
       height: 1520,
       alt: 'Data Wrangler interface with pipeline configuration, CSV upload, and the profiling-to-output pipeline.',
-      caption: 'Pipeline interface · open full-size image',
+      caption: 'Pipeline interface',
     },
     description:
       'An auditable data-transformation system modeled as a graph: specialized agents profile data, generate candidate transforms, validate, score, and rank them.',

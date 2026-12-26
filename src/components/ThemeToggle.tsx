@@ -11,7 +11,7 @@ export function ThemeToggle() {
   const group = useId();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const choice = (mounted && theme) || 'system';
+  const choice = (mounted && theme) || 'light';
 
   return (
     <div className="theme-choice" role="radiogroup" aria-label="Theme" data-theme={choice}>
